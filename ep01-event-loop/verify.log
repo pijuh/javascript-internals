@@ -1,0 +1,105 @@
+# verify.log — JavaScript Internals #1: The Event Loop
+# Generated 2026-11-21T11:51:05Z on Linux x86_64. Every block = command exactly as typed + its real stdout/stderr.
+
+$ node --version
+v22.23.5
+
+$ node 01-call-stack.js
+1. script starts
+2. inside main
+3. inside greet
+4. back in main: Hello, Seeker
+5. script ends
+
+$ node 02-timeout-zero.js
+A: sync start
+B: sync end
+C: timeout callback
+
+$ node 03-micro-vs-macro.js
+1: sync
+2: sync
+3: promise.then (microtask)
+4: queueMicrotask (microtask)
+5: setTimeout (task)
+
+$ node 04-microtask-starves.js
+microtasks done: 100000
+timeout finally runs
+
+$ node 05-next-tick.js
+1: sync
+2: nextTick
+3: promise.then
+4: setTimeout
+
+$ node 05-next-tick.mjs
+1: sync
+3: promise.then
+2: nextTick
+4: setTimeout
+
+$ node 06-async-await.js
+1: before call
+2: work starts
+3: after call
+4: work resumes after await
+
+$ node 06b-desugared.js
+1: before call
+2: work starts
+3: after call
+4: work resumes after then
+
+$ node 07-blocking.js
+loop finished at 1000 ms
+timer asked for 100 ms, ran after 1002 ms
+
+# 05b: setTimeout(0) vs setImmediate scheduled from the main module, 200 runs, first line counted
+$ for i in $(seq 1 200); do node 05b-timeout-vs-immediate.js | head -1; done | sort | uniq -c
+    191 setImmediate
+      9 setTimeout
+
+# 05c: same pair scheduled inside an I/O callback, 200 runs
+$ for i in $(seq 1 200); do node 05c-inside-io.js | head -1; done | sort | uniq -c
+    200 setImmediate
+
+# 08: blocking server. Terminal 1:
+$ node 08-blocking-server.js
+listening on 3000
+
+# Terminal 2:
+$ curl -s -w "fast took %{time_total}s\n" localhost:3000/
+fast
+fast took 0.004969s
+
+$ curl -s localhost:3000/block & sleep 0.2; curl -s -w "fast took %{time_total}s\n" localhost:3000/
+block done
+fast
+fast took 1.796367s
+
+$ node 09-puzzle.js
+A
+E
+H
+C
+F
+G
+D
+B
+
+# determinism check: 09-puzzle.js, 20 runs
+     20 A E H C F G D B 
+
+# Extra: the same challenge saved as an ES module (.mjs copy) — output happens to be identical
+$ node challenge.mjs
+6
+10
+4
+7
+9
+8
+1
+2
+3
+5

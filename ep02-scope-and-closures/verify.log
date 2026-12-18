@@ -1,0 +1,63 @@
+# verify.log — JavaScript Internals #2: Scope and Closures
+# Generated 2026-11-21T11:48:10Z on Linux x86_64
+
+$ node --version
+v22.23.5
+
+$ node 01-lexical-scope.js
+showPlace sees: global
+
+$ node 02-block-vs-function.js
+var lives in the function
+undefined undefined
+
+$ node 03-tdz.js
+var before declaration: undefined
+ReferenceError: Cannot access 'late' before initialization
+typeof in the TDZ -> ReferenceError
+after declaration: 2 3
+
+$ node 04-counter.js
+current: 2
+count from outside: undefined
+other counter: 0
+
+$ node 05-factory.js
+KES 1500.00
+NGN 1500.00
+
+$ node 06-memoize.js
+144 144 144
+slowSquare ran 1 time(s)
+
+$ node 07-loop-bug.js
+var loop: 3
+var loop: 3
+var loop: 3
+
+$ node 07b-loop-fix-let.js
+let loop: 0
+let loop: 1
+let loop: 2
+
+$ node 07c-loop-fix-function.js
+function fix: 0
+function fix: 1
+function fix: 2
+
+$ node --expose-gc 08-memory.js
+baseline:       3.4 MB
+holding small:  41.7 MB
+after release:  3.6 MB
+
+$ node --expose-gc 08b-memory-no-sibling.js
+baseline:       3.4 MB
+  big built, length 5000000
+holding small:  3.6 MB
+
+# stability: 08-memory.js 5 runs
+baseline:       3.4 MB|holding small:  41.9 MB|after release:  3.7 MB|
+baseline:       3.4 MB|holding small:  41.9 MB|after release:  3.7 MB|
+baseline:       3.4 MB|holding small:  41.9 MB|after release:  3.7 MB|
+baseline:       3.4 MB|holding small:  41.9 MB|after release:  3.7 MB|
+baseline:       3.4 MB|holding small:  41.9 MB|after release:  3.7 MB|

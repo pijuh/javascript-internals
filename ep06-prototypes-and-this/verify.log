@@ -1,0 +1,47 @@
+# verify.log — JavaScript Internals #6: Prototypes and this (ep06-prototypes-and-this)
+# Generated 2026-11-26 18:59 UTC on the Gasine PC (Windows 11, Git Bash). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v24.11.0, npm 11.11.0
+
+## ./
+
+$ node -v
+v24.11.0
+[exit 0]
+
+$ node prototype-basics.js
+Cat makes a sound
+speak is on cat itself: false
+name is on cat itself: true
+prototype link is Animal.prototype: true
+[exit 0]
+
+$ node this-rules.js
+method call: Pijuh
+detached call: undefined
+arrow function: undefined
+call with an explicit this: Pijuh
+[exit 0]
+
+$ node class-prototype.js
+Pijuh kettle
+describe is a function on the prototype: function
+prototype names: [ 'constructor', 'describe' ]
+[exit 0]
+
+$ node lost-this.js
+brand is undefined
+brand is Pijuh
+[exit 0]
+
+$ node shared-or-copied.js
+shared method is the same function: true
+copied methods are the same function: false
+A speaks | D speaks
+[exit 0]
+
+$ node challenge.js
+pot of 5 litres
+5 false
+pot of 2 litres
+[exit 0]

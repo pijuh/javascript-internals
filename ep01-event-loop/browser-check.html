@@ -1,0 +1,18 @@
+<!doctype html>
+<html><body><pre id="out"></pre>
+<script>
+  const out = document.getElementById("out");
+  const log = (s) => { out.textContent += s + "\n"; };
+
+  log("typeof process: " + typeof process);
+  log("typeof setImmediate: " + typeof setImmediate);
+
+  // Same ordering test as 09-puzzle.js
+  log("A");
+  setTimeout(() => log("B"), 0);
+  Promise.resolve().then(() => log("C")).then(() => log("D"));
+  (async () => { log("E"); await undefined; log("F"); })();
+  queueMicrotask(() => log("G"));
+  log("H");
+</script>
+</body></html>

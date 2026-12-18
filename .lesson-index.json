@@ -1,0 +1,65 @@
+[
+ {
+  "course": "JavaScript Internals",
+  "n": 1,
+  "slug": "javascript-internals",
+  "path": "ep01-event-loop",
+  "live": "2026-12-07T16:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 2,
+  "slug": "javascript-internals",
+  "path": "ep02-scope-and-closures",
+  "live": "2026-12-09T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 3,
+  "slug": "javascript-internals",
+  "path": "ep03-how-v8-runs-code",
+  "live": "2026-12-11T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 4,
+  "slug": "javascript-internals",
+  "path": "ep04-memory-and-garbage-collection",
+  "live": "2026-12-14T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 5,
+  "slug": "javascript-internals",
+  "path": "ep05-execution-context-call-stack-hoisting",
+  "live": "2026-12-16T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 6,
+  "slug": "javascript-internals",
+  "path": "ep06-prototypes-and-this",
+  "live": "2026-12-18T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 7,
+  "slug": "javascript-internals",
+  "path": "ep07-promises-microtasks",
+  "live": "2026-12-21T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 8,
+  "slug": "javascript-internals",
+  "path": "ep08-how-modules-load",
+  "live": "2026-12-23T08:00:00"
+ },
+ {
+  "course": "JavaScript Internals",
+  "n": 9,
+  "slug": "javascript-internals",
+  "path": "ep09-profiling-performance",
+  "live": "2026-12-25T08:00:00"
+ }
+]
