@@ -1,0 +1,114 @@
+# verify.log — JavaScript Internals #7: Promises and the microtask queue in depth (ep07-promises-microtasks)
+# Generated 2026-12-02 20:55 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## ./
+
+$ node order.js
+A: sync start
+F: sync end
+E: nextTick
+C: promise then
+D: queueMicrotask
+B: setTimeout
+[exit 0]
+
+$ node order.mjs
+A: sync start
+F: sync end
+C: promise then
+D: queueMicrotask
+E: nextTick
+B: setTimeout
+[exit 0]
+
+$ node states.js
+Promise { <pending> }
+Promise { 42 }
+Promise {
+  <rejected> Error: no chai left
+      at Object.<anonymous> (/home/learner/pijuh-academy-code/javascript-internals/ep07-promises-microtasks/states.js:3:33)
+      at Module._compile (node:internal/modules/cjs/loader:1781:14)
+      at Object..js (node:internal/modules/cjs/loader:1913:10)
+      at Module.load (node:internal/modules/cjs/loader:1505:32)
+      at Function._load (node:internal/modules/cjs/loader:1309:12)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+      at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+      at node:internal/main/run_main_module:36:49
+}
+[exit 0]
+
+$ node chain.js
+same promise? false
+total: 470
+doubled: 940
+[exit 0]
+
+$ node drain.js
+micro 1
+micro 3, queued by micro 1
+micro 2
+timer
+[exit 0]
+
+$ node starve.js
+1000000 microtasks done
+timer ran after 123 ms
+[exit 0]
+
+$ node await-order.js
+1: before
+2: brew starts
+3: after brew() returned
+4: brew resumes after await
+[exit 0]
+
+$ node return-promise.js
+tick 1
+A: plain value
+tick 2
+tick 3
+B: promise
+tick 4
+[exit 0]
+
+$ node combinators.js
+fulfilled chai ready
+rejected mandazi sold out
+fulfilled samosa ready
+all failed: mandazi sold out
+[exit 0]
+
+$ node unhandled.js
+/home/learner/pijuh-academy-code/javascript-internals/ep07-promises-microtasks/unhandled.js:2
+  return Promise.reject(new Error("menu.json not found"));
+                        ^
+
+Error: menu.json not found
+    at loadMenu (/home/learner/pijuh-academy-code/javascript-internals/ep07-promises-microtasks/unhandled.js:2:25)
+    at Object.<anonymous> (/home/learner/pijuh-academy-code/javascript-internals/ep07-promises-microtasks/unhandled.js:5:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+[exit 1]
+
+$ node handled.js
+handled: menu.json not found
+the program keeps running
+[exit 0]
+
+$ node challenge.js
+2
+6
+5
+4
+3
+1
+[exit 0]
