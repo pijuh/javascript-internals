@@ -28,7 +28,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | #6 | Prototypes and this | Fri 18 Dec 2026, 08:00 | [watch](https://www.youtube.com/watch?v=Pdh1ppwY8a8) | [open](https://academy.pijuh.com/courses/javascript-internals/episode/6) | [ep06-prototypes-and-this](ep06-prototypes-and-this/) |
 | #7 | Promises and Microtasks | Mon 21 Dec 2026, 08:00 | [watch](https://www.youtube.com/watch?v=23S7-YkuXSg) | [open](https://academy.pijuh.com/courses/javascript-internals/episode/7) | [ep07-promises-microtasks](ep07-promises-microtasks/) |
 | #8 | ESM vs CommonJS | Wed 23 Dec 2026, 08:00 | at 08:00 | [open](https://academy.pijuh.com/courses/javascript-internals/episode/8) | added 23 Dec |
-| #9 | Profiling Performance | Fri 25 Dec 2026, 08:00 | at 08:00 | [open](https://academy.pijuh.com/courses/javascript-internals/episode/9) | added 25 Dec |
+| #9 | Profiling Performance | Wed 23 Dec 2026, 11:00 | at 11:00 | [open](https://academy.pijuh.com/courses/javascript-internals/episode/9) | added 23 Dec |
 
 ## Your turn challenges
 
