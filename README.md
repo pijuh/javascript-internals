@@ -27,7 +27,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | #5 | Call Stack and Hoisting | Wed 16 Dec 2026, 08:00 | [watch](https://www.youtube.com/watch?v=CWJrj3YTNsA) | [open](https://academy.pijuh.com/courses/javascript-internals/episode/5) | [ep05-execution-context-call-stack-hoisting](ep05-execution-context-call-stack-hoisting/) |
 | #6 | Prototypes and this | Fri 18 Dec 2026, 08:00 | [watch](https://www.youtube.com/watch?v=Pdh1ppwY8a8) | [open](https://academy.pijuh.com/courses/javascript-internals/episode/6) | [ep06-prototypes-and-this](ep06-prototypes-and-this/) |
 | #7 | Promises and Microtasks | Mon 21 Dec 2026, 08:00 | [watch](https://www.youtube.com/watch?v=23S7-YkuXSg) | [open](https://academy.pijuh.com/courses/javascript-internals/episode/7) | [ep07-promises-microtasks](ep07-promises-microtasks/) |
-| #8 | ESM vs CommonJS | Wed 23 Dec 2026, 08:00 | at 08:00 | [open](https://academy.pijuh.com/courses/javascript-internals/episode/8) | added 23 Dec |
+| #8 | ESM vs CommonJS | Wed 23 Dec 2026, 08:00 | [watch](https://www.youtube.com/watch?v=7fwbiO70h_k) | [open](https://academy.pijuh.com/courses/javascript-internals/episode/8) | [ep08-how-modules-load](ep08-how-modules-load/) |
 | #9 | Profiling Performance | Wed 23 Dec 2026, 11:00 | at 11:00 | [open](https://academy.pijuh.com/courses/javascript-internals/episode/9) | added 23 Dec |
 
 ## Your turn challenges

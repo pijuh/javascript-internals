@@ -1,0 +1,118 @@
+# verify.log — JavaScript Internals #8: How modules load, ESM vs CommonJS (ep08-how-modules-load)
+# Generated 2026-12-03 05:08 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## cjs/
+
+$ node main.js
+main.js: before require
+price.js: running
+main.js: after require
+chai: 350 | same object? true
+[exit 0]
+
+$ node use-counter.js
+CommonJS count: 0
+[exit 0]
+
+$ node use-exports-mistake.js
+{}
+[exit 0]
+
+$ node a.js
+b.js sees a.name: a | a.done: undefined
+a.js sees b.name: b
+(node:2833) Warning: Accessing non-existent property 'done' of module exports inside circular dependency
+(Use `node --trace-warnings ...` to show where the warning was created)
+[exit 0]
+
+## esm/
+
+$ node main.mjs
+price.mjs: running
+main.mjs: first line
+main.mjs: chai is 350
+[exit 0]
+
+$ node use-counter.mjs
+ES module count: 2
+[exit 0]
+
+$ node app.mjs
+config.mjs: loading settings...
+config.mjs: ready
+app.mjs: prices are in KES
+[exit 0]
+
+$ node a.mjs
+file:///home/learner/pijuh-academy-code/javascript-internals/ep08-how-modules-load/esm/b.mjs:3
+console.log("b.mjs sees", aName);
+                          ^
+
+ReferenceError: Cannot access 'aName' before initialization
+    at file:///home/learner/pijuh-academy-code/javascript-internals/ep08-how-modules-load/esm/b.mjs:3:27
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.5
+[exit 1]
+
+$ node use-cjs.mjs
+file:///home/learner/pijuh-academy-code/javascript-internals/ep08-how-modules-load/esm/use-cjs.mjs:2
+import { chai } from "../cjs/price.js";
+         ^^^^
+SyntaxError: Named export 'chai' not found. The requested module '../cjs/price.js' is a CommonJS module, which may not support all module.exports as named exports.
+CommonJS modules can always be imported via the default export, for example using:
+
+import pkg from '../cjs/price.js';
+const { chai } = pkg;
+
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.5
+[exit 1]
+
+$ node use-cjs-fixed.mjs
+price.js: running
+default import: { chai: 350 } | chai: 350
+[exit 0]
+
+## mixed/
+
+$ node report.js
+file:///home/learner/pijuh-academy-code/javascript-internals/ep08-how-modules-load/mixed/report.js:2
+const prices = require("./prices.json");
+               ^
+
+ReferenceError: require is not defined in ES module scope, you can use import instead
+This file is being treated as an ES module because it has a '.js' file extension and '/home/learner/pijuh-academy-code/javascript-internals/ep08-how-modules-load/mixed/package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+    at file:///home/learner/pijuh-academy-code/javascript-internals/ep08-how-modules-load/mixed/report.js:2:16
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.5
+[exit 1]
+
+$ node report-fixed.js
+{ chai: 350 }
+[exit 0]
+
+$ node load-esm.cjs
+price.mjs: running
+require(esm) gave chai: 350
+import() gave count: 0
+[exit 0]
+
+## challenge/
+
+$ node challenge.mjs
+c
+b
+main
+[exit 0]
