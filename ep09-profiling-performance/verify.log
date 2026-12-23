@@ -1,0 +1,46 @@
+# verify.log — JavaScript Internals #9: Profiling performance with DevTools (ep09-profiling-performance)
+# Generated 2026-12-03 04:47 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# Times are real for this machine and change from run to run.
+
+## ./
+
+$ node slow.js
+uniqueSlow: 219.409ms
+unique ids: 10000
+[exit 0]
+
+$ node fast.js
+uniqueFast: 2.573ms
+unique ids: 10000
+[exit 0]
+
+$ rm -rf profiles && node --cpu-prof --cpu-prof-dir=profiles slow.js && ls profiles | sed 's/[0-9.]*\.cpuprofile/….cpuprofile/'
+uniqueSlow: 206.911ms
+unique ids: 10000
+CPU….cpuprofile
+[exit 0]
+
+$ node top-functions.js profiles/*.cpuprofile
+  127.7 ms   56.3%  (anonymous) slow.js:1
+   87.4 ms   38.6%  uniqueSlow slow.js:4
+    2.3 ms    1.0%  compileForInternalLoader realm:385
+    1.2 ms    0.5%  (program)
+    1.2 ms    0.5%  wrapSafe loader:1671
+[exit 0]
+
+$ node warmup.js
+run 1: 10.89 ms
+run 2: 5.77 ms
+run 3: 5.51 ms
+run 4: 8.50 ms
+[exit 0]
+
+$ node challenge.js
+report: 78.485ms
+report lines: 20000
+[exit 0]
+
+## page/
